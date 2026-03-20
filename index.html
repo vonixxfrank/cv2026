@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Frank Acosta — Computer Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:     #0f0f0f;
+      --muted:   #5a5a5a;
+      --line:    #d8d4ce;
+      --accent:  #1a3a5c;
+      --accent2: #c8a96e;
+      --bg:      #f8f6f2;
+      --white:   #ffffff;
+      --serif:   'DM Serif Display', Georgia, serif;
+      --sans:    'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── PAGE WRAPPER ── */
+    .page {
+      max-width: 900px;
+      margin: 48px auto;
+      background: var(--white);
+      box-shadow: 0 4px 40px rgba(0,0,0,.10);
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      grid-template-rows: auto 1fr;
+      animation: fadeUp .7s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ── HEADER ── */
+    header {
+      grid-column: 1 / -1;
+      background: var(--accent);
+      color: var(--white);
+      padding: 52px 52px 44px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 18px,
+        rgba(255,255,255,.025) 18px,
+        rgba(255,255,255,.025) 36px
+      );
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, var(--accent2) 0%, transparent 70%);
+      opacity: .18;
+      transform: translate(30%, 30%);
+    }
+
+    .header-text { position: relative; z-index: 1; }
+
+    .header-text .label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 10px;
+    }
+
+    .header-text h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3rem);
+      line-height: 1.1;
+      font-weight: 400;
+      color: var(--white);
+    }
+
+    .header-text h1 em {
+      font-style: italic;
+      color: var(--accent2);
+    }
+
+    .header-contacts {
+      position: relative; z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .header-contacts a,
+    .header-contacts span {
+      color: rgba(255,255,255,.85);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 300;
+      letter-spacing: .02em;
+      transition: color .2s;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .header-contacts a:hover { color: var(--accent2); }
+
+    .header-contacts .ico {
+      width: 14px; height: 14px;
+      opacity: .7;
+      flex-shrink: 0;
+    }
+
+    /* ── MAIN BODY ── */
+    main {
+      padding: 44px 52px 52px;
+      border-right: 1px solid var(--line);
+    }
+
+    aside {
+      padding: 44px 32px 52px;
+      background: #faf9f7;
+    }
+
+    /* ── SECTION ── */
+    .section { margin-bottom: 40px; }
+
+    .section-title {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    /* ── ABOUT ── */
+    .about-text {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-item { margin-bottom: 28px; position: relative; padding-left: 18px; }
+
+    .exp-item::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent2);
+    }
+
+    .exp-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 2px; top: 16px;
+      width: 1px;
+      bottom: -20px;
+      background: var(--line);
+    }
+
+    .exp-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .exp-role {
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .exp-date {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--accent2);
+      white-space: nowrap;
+      letter-spacing: .04em;
+    }
+
+    .exp-company {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 7px;
+      letter-spacing: .03em;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      padding: 0;
+    }
+
+    .exp-bullets li {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      padding-left: 14px;
+      position: relative;
+      margin-bottom: 3px;
+    }
+
+    .exp-bullets li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--line);
+    }
+
+    /* ── ASIDE: SKILLS ── */
+    .skill-group { margin-bottom: 28px; }
+
+    .skill-group h4 {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tag {
+      background: var(--white);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 2px;
+      font-weight: 400;
+      letter-spacing: .02em;
+      transition: border-color .2s, color .2s;
+    }
+
+    .tag:hover { border-color: var(--accent2); color: var(--accent); }
+
+    /* ── ASIDE: EDUCATION ── */
+    .edu-item { margin-bottom: 18px; }
+
+    .edu-degree {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .edu-school {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .edu-year {
+      font-size: 11px;
+      color: var(--accent2);
+      font-weight: 500;
+      letter-spacing: .05em;
+    }
+
+    /* ── ASIDE: LANGUAGES ── */
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lang-item:last-child { border-bottom: none; }
+
+    .lang-name { font-size: 13.5px; font-weight: 500; }
+
+    .lang-level {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .lang-dots {
+      display: flex;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .lang-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--line);
+    }
+
+    .lang-dot.filled { background: var(--accent); }
+
+    /* ── ASIDE: ACHIEVEMENTS ── */
+    .achievement {
+      font-size: 13px;
+      color: var(--muted);
+      padding-left: 14px;
+      position: relative;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .achievement::before {
+      content: '★';
+      position: absolute;
+      left: 0;
+      color: var(--accent2);
+      font-size: 10px;
+      top: 3px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--line);
+      padding: 18px 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: .04em;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover { color: var(--accent2); }
+
+    /* ── PRINT / PDF ── */
+    @media print {
+      body { background: white; }
+      .page { margin: 0; box-shadow: none; max-width: 100%; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      .page {
+        grid-template-columns: 1fr;
+        margin: 0;
+      }
+      header { flex-direction: column; align-items: flex-start; }
+      .header-contacts { align-items: flex-start; }
+      main { border-right: none; border-bottom: 1px solid var(--line); }
+      footer { flex-direction: column; gap: 6px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ══════════ HEADER ══════════ -->
+  <header>
+    <div class="header-text">
+      <p class="label">Full-Stack Developer &amp; Systems Analyst</p>
+      <h1>Frank Ernesto<br><em>Acosta Rodriguez</em></h1>
+    </div>
+    <div class="header-contacts">
+      <a href="tel:+5585987919687">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.14 1.19 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.45-.45a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +55 (85) 98791-9687
+      </a>
+      <a href="/cdn-cgi/l/email-protection#debbacb0bbadaab7b0a8bbacadb7b1b09eb9b3bfb7b2f0bdb1b3">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span class="__cf_email__" data-cfemail="e184938f849295888f97849392888e8fa1868c80888dcf828e8c">[email&#160;protected]</span>
+      </a>
+      <a href="https://original-frank.vercel.app/" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        original-frank.vercel.app
+      </a>
+      <span>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Fortaleza, Brazil · Open to Relocation
+      </span>
+    </div>
+  </header>
+
+  <!-- ══════════ MAIN ══════════ -->
+  <main>
+
+    <!-- ABOUT -->
+    <section class="section">
+      <h2 class="section-title">Profile</h2>
+      <p class="about-text">
+        Computer Engineer recently promoted to Full-Stack Developer Analyst, with 5+ years of combined academic and professional experience in software development, web technologies, and international business contexts. Multilingual professional (Spanish, English, Portuguese) with a proven ability to bridge technical and commercial teams. Currently seeking opportunities in Germany to apply engineering and development skills within a globally oriented tech environment.
+      </p>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section">
+      <h2 class="section-title">Experience</h2>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span class="exp-role">Full-Stack Developer Analyst</span>
+          <span class="exp-date">2025 — Present</span>
+        </div>
+        <p class="exp-company">Confidential · Remote, Brazil</p>
+        <ul class="exp-bullets">
+          <li>Lead content localization strategy across Spanish, English and Portuguese markets</li>
+          <li>Develop and integrate new digital tools to support the company's international expansion</li>
+          <li>Coordinate cross-functional teams between marketing, product, and engineering</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span class="exp-role">Freelance Full-Stack Developer</span>
+          <span class="exp-date">2025</span>
+        </div>
+        <p class="exp-company">Upwork · Workana · Freelancer · Contra · Remote</p>
+        <ul class="exp-bullets">
+          <li>Delivered web development projects for international clients across multiple freelance platforms</li>
+          <li>Built and deployed full-stack solutions including front-end interfaces and back-end integrations</li>
+          <li>Managed client communication, requirements gathering and delivery independently in English and Spanish</li>
+          <li>Maintained consistent positive ratings through quality delivery and fast turnaround</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span class="exp-role">Web Developer &amp; Sales Associate</span>
+          <span class="exp-date">2024</span>
+        </div>
+        <p class="exp-company">Smart Tec · Fortaleza, Brazil</p>
+        <ul class="exp-bullets">
+          <li>Built and maintained e-commerce web presence, contributing to measurable growth in online sales</li>
+          <li>Collaborated with a cross-functional website growth team on UX improvements and performance</li>
+          <li>Handled technical support and client-facing commercial tasks simultaneously</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span class="exp-role">Specialized Language Professor &amp; IT Collaborator</span>
+          <span class="exp-date">2024 — 2025</span>
+        </div>
+        <p class="exp-company">Rockefeller Language School · Fortaleza, Brazil</p>
+        <ul class="exp-bullets">
+          <li>Delivered specialized English and Spanish instruction to adult and corporate learners</li>
+          <li>Provided IT support and contributed to internal tech infrastructure and digital tools</li>
+          <li>Collaborated on marketing initiatives to improve the school's digital presence</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span class="exp-role">Co-Founder &amp; CEO</span>
+          <span class="exp-date">2023 — Present</span>
+        </div>
+        <p class="exp-company">Eurekae · Brazil</p>
+        <ul class="exp-bullets">
+          <li>Co-founded early-stage tech startup; responsible for product vision and technical roadmap</li>
+          <li>Oversaw development and deployment of the company's digital product</li>
+        </ul>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ══════════ ASIDE ══════════ -->
+  <aside>
+
+    <!-- EDUCATION -->
+    <section class="section">
+      <h2 class="section-title">Education</h2>
+
+      <div class="edu-item">
+        <p class="edu-degree">B.Sc. Computer Engineering</p>
+        <p class="edu-school">Universidad de Oriente · Santiago de Cuba, Cuba</p>
+        <p class="edu-year">2017 — 2022</p>
+      </div>
+
+      <div class="edu-item">
+        <p class="edu-degree">Business Administration</p>
+        <p class="edu-school">Colégio La Salle</p>
+        <p class="edu-year">2018 — 2019</p>
+      </div>
+
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section class="section">
+      <h2 class="section-title">Tech Skills</h2>
+
+      <div class="skill-group">
+        <h4>Development</h4>
+        <div class="tag-cloud">
+          <span class="tag">HTML / CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Git</span>
+          <span class="tag">REST APIs</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Design &amp; Marketing</h4>
+        <div class="tag-cloud">
+          <span class="tag">UI/UX Design</span>
+          <span class="tag">Figma</span>
+          <span class="tag">Social Media</span>
+          <span class="tag">SEO</span>
+          <span class="tag">Branding</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Other</h4>
+        <div class="tag-cloud">
+          <span class="tag">Agile/Scrum</span>
+          <span class="tag">Content Localization</span>
+          <span class="tag">Technical Writing</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- LANGUAGES -->
+    <section class="section">
+      <h2 class="section-title">Languages</h2>
+
+      <div class="lang-item">
+        <div>
+          <p class="lang-name">Spanish</p>
+          <div class="lang-dots">
+            <span class="lang-dot filled"></span><span class="lang-dot filled"></span>
+            <span class="lang-dot filled"></span><span class="lang-dot filled"></span>
+            <span class="lang-dot filled"></span>
+          </div>
+        </div>
+        <span class="lang-level">Native</span>
+      </div>
+
+      <div class="lang-item">
+        <div>
+          <p class="lang-name">English</p>
+          <div class="lang-dots">
+            <span class="lang-dot filled"></span><span class="lang-dot filled"></span>
+            <span class="lang-dot filled"></span><span class="lang-dot filled"></span>
+            <span class="lang-dot"></span>
+          </div>
+        </div>
+        <span class="lang-level">Advanced</span>
+      </div>
+
+      <div class="lang-item">
+        <div>
+          <p class="lang-name">Portuguese</p>
+          <div class="lang-dots">
+            <span class="lang-dot filled"></span><span class="lang-dot filled"></span>
+            <span class="lang-dot filled"></span><span class="lang-dot filled"></span>
+            <span class="lang-dot"></span>
+          </div>
+        </div>
+        <span class="lang-level">Advanced</span>
+      </div>
+
+      <div class="lang-item">
+        <div>
+          <p class="lang-name">French</p>
+          <div class="lang-dots">
+            <span class="lang-dot filled"></span><span class="lang-dot filled"></span>
+            <span class="lang-dot"></span><span class="lang-dot"></span>
+            <span class="lang-dot"></span>
+          </div>
+        </div>
+        <span class="lang-level">Basic</span>
+      </div>
+
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section class="section">
+      <h2 class="section-title">Achievements</h2>
+      <p class="achievement">Participation in Latin American programming competitions — Western University (2019)</p>
+      <p class="achievement">Best Graduating Class — La Salle School (2022)</p>
+    </section>
+
+  </aside>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer>
+    <span>Frank Ernesto Acosta Rodriguez · Computer Engineer</span>
